@@ -80,7 +80,7 @@ export default function Home() {
   );
 
   return (
-    <main className="min-h-screen lg:flex">
+    <main className={`min-h-screen lg:flex ${mode === "code" ? "code-mode" : ""}`}>
       <aside className="glass fixed inset-y-0 left-0 z-40 hidden w-[252px] border-y-0 border-l-0 lg:block">{nav}</aside>
       {sidebarOpen && <div className="fixed inset-0 z-50 bg-black/60 lg:hidden" onClick={() => setSidebarOpen(false)}><aside className="glass h-full w-[280px]" onClick={(event) => event.stopPropagation()}>{nav}</aside></div>}
       <section className="min-w-0 flex-1 lg:ml-[252px]">
