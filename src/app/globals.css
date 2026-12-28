@@ -1,3 +1,6 @@
 @import "tailwindcss";
 :root{color-scheme:dark;--background:#080d18;--panel:#0e1728;--line:rgba(148,163,184,.14);--muted:#8b9bb5;--text:#e8efff;--blue:#3987ff;--cyan:#51d7e8}
 *{box-sizing:border-box}html,body{min-height:100%}body{margin:0;background:radial-gradient(ellipse at 50% -20%,rgba(36,99,190,.2),transparent 45%),var(--background);color:var(--text);font-family:Arial,Helvetica,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}::selection{background:rgba(57,135,255,.35)}.glass{background:rgba(14,23,40,.82);border:1px solid var(--line);backdrop-filter:blur(18px)}.panel{background:linear-gradient(145deg,rgba(17,30,51,.94),rgba(10,18,32,.96));border:1px solid var(--line)}.gradient-text{background:linear-gradient(90deg,#70aaff,#5ee2e7);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Chat Code: invertir tonos claros y oscuros sin cambiar el modo normal. */
+.code-mode { min-height: 100vh; background: #f7faff; filter: invert(1) hue-rotate(180deg); }
