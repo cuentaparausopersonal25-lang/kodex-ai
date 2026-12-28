@@ -1,0 +1,4 @@
+/** Policy reference, not an execution engine. Model output cannot override these rules. */
+export const GUARDIAN_POLICY=Object.freeze({humanApprovalRequired:true,requirePassingChecks:true,requireRollbackPlan:true,allowSelfUpdate:true,allowPolicySelfModification:false,allowSecretAccess:false,allowUnreviewedProductionDeploy:false,allowDestructiveDataChanges:false});
+export type GuardianProposal={id:string;title:string;summary:string;target:"kodex"|"guardian";risk:"low"|"medium"|"high";diffUrl?:string;checksPassed:boolean;rollbackPlan:string;status:"pending"|"approved"|"rejected"|"deployed"|"failed"};
+export function canDeployProposal(proposal:GuardianProposal,explicitlyApproved:boolean){return Boolean(explicitlyApproved&&proposal.status==="approved"&&proposal.checksPassed&&proposal.rollbackPlan.trim().length>0);}
